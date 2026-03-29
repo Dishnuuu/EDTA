@@ -1,7 +1,7 @@
 {
   "name": "edta--portfolio",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,13 @@
     "dev:backend": "cd backend && npm run dev",
     "build": "vite build",
     "preview": "vite preview",
-    "start:backend": "cd backend && npm start"
+    "start": "npm run build && concurrently \"npm run serve\" \"npm run start:backend\"",
+    "serve": "vite preview --port 5173 --host 0.0.0.0",
+    "start:backend": "cd backend && npm start",
+    "install:all": "npm install && cd backend && npm install"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "dependencies": {
     "firebase": "^12.6.0",
